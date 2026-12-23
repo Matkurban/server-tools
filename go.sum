@@ -1,7 +1,7 @@
 github.com/IBM/sarama v1.62.0 h1:1kYGkjjPiMksLxF6H2dvt5dtjRU9mKnHEZOkwT4RvTc=
 github.com/IBM/sarama v1.62.0/go.mod h1:2dQiTKCXp1dNc/T9Yhzneh5SWbHCYcWM56zjG2HH5Eg=
-github.com/Matkurban/server-protocol v1.0.0 h1:8ChKJ8cz0ESCHk4ate7PBRSc4iyYKw8zgxRzqhF5uSA=
-github.com/Matkurban/server-protocol v1.0.0/go.mod h1:0qbXREKOcFlGMiy0Ps3fMLpna3HK6nO2+/2JSvZMG2M=
+github.com/Matkurban/server-protocol v1.1.0 h1:fu7JFY1UwRmv9uPikO6clIVkCa0rWRIVlVLtDGfYmZA=
+github.com/Matkurban/server-protocol v1.1.0/go.mod h1:0qbXREKOcFlGMiy0Ps3fMLpna3HK6nO2+/2JSvZMG2M=
 github.com/aws/aws-sdk-go-v2 v1.51.2 h1:qctFgj+9zkrTcCOqHm5ZlrXToyVXLPUYF2uFSO4ZGfY=
 github.com/aws/aws-sdk-go-v2 v1.51.2/go.mod h1:w2QxbADxvPZZyTa2RUgI+/pPbAHdp6q9fi5tDcNVIEE=
 github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.8.2 h1:bv5wiQvwL27c/gdQIVi7XKQdX/Vc2XPJvlX468e9LAQ=

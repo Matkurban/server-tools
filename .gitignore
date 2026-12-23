@@ -1,4 +1,4 @@
-# Copyright © 2023 OpenIMSDK.
+# Copyright © 2023 serverSDK.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -17,7 +17,7 @@
 #===============================================================================
 #
 
-### OpenIM developer supplement ###
+### server developer supplement ###
 logs
 .devcontainer
 components
@@ -31,18 +31,18 @@ output/
 _output/
 deployments/charts/generated-configs/
 
-### OpenIM Config ###
+### server Config ###
 .env
 config/config.yaml
-config/openim.yaml
+config/server.yaml
 config/alertmanager.yml
 config/prometheus.yml
 config/email.tmpl
 config/notification.yaml
 config/instance-down-rules.yml
 
-### OpenIM deploy ###
-deployments/openim-server/charts
+### server deploy ###
+deployments/server/charts
 
 # files used by the developer
 .idea.md

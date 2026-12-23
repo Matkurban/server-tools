@@ -1,14 +1,14 @@
 package cont
 
 const (
-	// HashPath defines the storage path for hash data within the 'openim' directory.
-	hashPath = "openim/data/hash/"
+	// HashPath defines the storage path for hash data within the 'server' directory.
+	hashPath = "server/data/hash/"
 
-	// TempPath specifies the directory for temporary files in the 'openim' structure.
-	tempPath = "openim/temp/"
+	// TempPath specifies the directory for temporary files in the 'server' structure.
+	tempPath = "server/temp/"
 
-	// DirectPath indicates the directory for direct uploads or access within the 'openim' structure.
-	DirectPath = "openim/direct"
+	// DirectPath indicates the directory for direct uploads or access within the 'server' structure.
+	DirectPath = "server/direct"
 
 	// UploadTypeMultipart represents the identifier for multipart uploads,
 	// allowing large files to be uploaded in chunks.

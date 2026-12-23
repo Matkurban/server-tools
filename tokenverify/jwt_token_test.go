@@ -7,7 +7,7 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-var secret = "OpenIM_server"
+var secret = "server_secret"
 
 func Test_ParseToken(t *testing.T) {
 	claims1 := BuildClaims("123456", constant.AndroidPadPlatformID, 10)

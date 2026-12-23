@@ -16,13 +16,13 @@ import (
 func TestRustFSDualEndpointSignAndFormData(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodHead && r.URL.Path == "/openim":
+		case r.Method == http.MethodHead && r.URL.Path == "/server":
 			w.WriteHeader(http.StatusOK)
-		case r.Method == http.MethodHead && r.URL.Path == "/openim/test/hello.txt":
+		case r.Method == http.MethodHead && r.URL.Path == "/server/test/hello.txt":
 			w.Header().Set("ETag", `"AbCdEf123456"`)
 			w.Header().Set("Content-Length", "12")
 			w.WriteHeader(http.StatusOK)
-		case r.Method == http.MethodGet && r.URL.Path == "/openim/not-exist":
+		case r.Method == http.MethodGet && r.URL.Path == "/server/not-exist":
 			w.WriteHeader(http.StatusNotFound)
 		default:
 			w.WriteHeader(http.StatusNotFound)
@@ -32,7 +32,7 @@ func TestRustFSDualEndpointSignAndFormData(t *testing.T) {
 
 	ctx := context.Background()
 	client, err := NewRustFS(ctx, nil, Config{
-		Bucket:          "openim",
+		Bucket:          "server",
 		Endpoint:        srv.URL,
 		SignEndpoint:    "https://server.example.com/im-rustfs-api",
 		AccessKeyID:     "rustfs_ak",
@@ -62,7 +62,7 @@ func TestRustFSDualEndpointSignAndFormData(t *testing.T) {
 	if err != nil {
 		t.Fatalf("PresignedPutObject failed: %v", err)
 	}
-	if !strings.HasPrefix(putRes.URL, "https://server.example.com/im-rustfs-api/openim/upload/a.bin?") {
+	if !strings.HasPrefix(putRes.URL, "https://server.example.com/im-rustfs-api/server/upload/a.bin?") {
 		t.Fatalf("unexpected presigned PUT URL: %s", putRes.URL)
 	}
 
@@ -73,7 +73,7 @@ func TestRustFSDualEndpointSignAndFormData(t *testing.T) {
 	if err != nil {
 		t.Fatalf("AccessURL failed: %v", err)
 	}
-	if !strings.HasPrefix(accessURL, "https://server.example.com/im-rustfs-api/openim/test/hello.txt?") {
+	if !strings.HasPrefix(accessURL, "https://server.example.com/im-rustfs-api/server/test/hello.txt?") {
 		t.Fatalf("unexpected AccessURL: %s", accessURL)
 	}
 
@@ -81,7 +81,7 @@ func TestRustFSDualEndpointSignAndFormData(t *testing.T) {
 	if err != nil {
 		t.Fatalf("AuthSign failed: %v", err)
 	}
-	if authSign.URL != "https://server.example.com/im-rustfs-api/openim/multi/file.bin" || len(authSign.Parts) != 2 {
+	if authSign.URL != "https://server.example.com/im-rustfs-api/server/multi/file.bin" || len(authSign.Parts) != 2 {
 		t.Fatalf("unexpected AuthSign result: %+v", authSign)
 	}
 
@@ -89,7 +89,7 @@ func TestRustFSDualEndpointSignAndFormData(t *testing.T) {
 	if err != nil {
 		t.Fatalf("FormData failed: %v", err)
 	}
-	if fd.URL != "https://server.example.com/im-rustfs-api/openim" {
+	if fd.URL != "https://server.example.com/im-rustfs-api/server" {
 		t.Fatalf("unexpected FormData URL: %s", fd.URL)
 	}
 	rawPolicy, err := base64.StdEncoding.DecodeString(fd.FormData["policy"])

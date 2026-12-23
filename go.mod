@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/IBM/sarama v1.62.0
-	github.com/Matkurban/server-protocol v1.0.0
+	github.com/Matkurban/server-protocol v1.1.0
 	github.com/aws/aws-sdk-go-v2 v1.51.2
 	github.com/aws/aws-sdk-go-v2/credentials v1.22.3
 	github.com/aws/aws-sdk-go-v2/service/s3 v1.119.3

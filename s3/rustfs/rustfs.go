@@ -39,7 +39,7 @@ const (
 	maxImageWidth      = 1024
 	maxImageHeight     = 1024
 	maxImageSize       = 1024 * 1024 * 50
-	imageThumbnailPath = "openim/thumbnail"
+	imageThumbnailPath = "server/thumbnail"
 
 	successCode = http.StatusOK
 )
